@@ -4,11 +4,28 @@ A production-hardened **Material 3 Expressive (M3E)** skill for AI coding agents
 
 Distilled from real-world shipping failures, dark-mode contrast regressions, Shadow DOM traps, and iterative UI audits — so teams and AI agents ship authentic Material 3 Expressive craft on the first pass instead of generic AI-generated boxes.
 
+![Material 3 Expressive Showcase](./assets/showcase-hero.png)
+
+## Showcase (Built with This Skill)
+
+Real production views built using these M3 Expressive tokens, connected segmented tiles, organic shape medallions, wavy progress indicators, and Canvas 2D share cards across Light & Dark themes:
+
+| Desktop Dashboard & Wavy Progress (Light) | Editorial Step Cards & Shape Medallions (Light) |
+| :---: | :---: |
+| ![Desktop Mission Center](./assets/showcase-desktop-light.png) | ![Playbook Editorial Cards](./assets/showcase-playbook-light.png) |
+| Connected tabs, organic `7-sided-cookie` medallion, daily quest cards & `M3eLinearProgressIndicator` (`wavy`) | `12-sided-cookie`, `4-leaf-clover`, `7-sided-cookie` & `sunny` medallions with calm editorial rhythm |
+
+| Mobile M3E Bottom Sheet & Connected Stack (Dark) | IG Story Share Modal & Exported M3E Graphic |
+| :---: | :---: |
+| ![Mobile Dark Menu Sheet](./assets/showcase-mobile-sheet-dark.png) | ![Story Share Card](./assets/showcase-story-card.png) |
+| Dark-mode tonal tiles, circular header pills (`handle-touch`), organic Explore medallions & `.m3e-segmented-tile` | Scalloped cookie avatar frame, `28px` tonal cards, warm/dark palette & Canvas 2D export parity |
+
 ## What Is Inside
 
 ```text
 m3-expressive-skill/
 ├── SKILL.md                              # Core rules, workflow, and progressive disclosure index
+├── assets/                               # Showcase screenshots & composite hero banner
 ├── references/
 │   ├── failure-playbook.md               # 12 real production failure post-mortems & exact fixes
 │   ├── color-and-dark-mode.md            # Semantic tokens, <m3e-theme> traps, dark-mode contrast guards
