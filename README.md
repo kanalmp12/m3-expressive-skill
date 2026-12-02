@@ -57,14 +57,24 @@ npx skills add kanalmp12/m3-expressive-skill
 
 ## Quickstart in Your Web App
 
+### Automatic Setup (Recommended)
+Once the skill is installed, you do **not** need to install packages or copy starter files by hand. Just prompt your coding agent:
+
+> "Use the `m3-expressive` skill to set up Material 3 Expressive in this project and build/redesign `<your screen or component>`."
+
+On first run, the agent automatically checks your workspace and:
+1. Detects your package manager and installs `@m3e/react` + `@m3e/web` if missing (skipped for pure HTML/CSS apps).
+2. Wires [`examples/m3e-expressive.css`](./examples/m3e-expressive.css) into your global stylesheet if the `.m3e-segmented-tile` and spring tokens are missing.
+3. Scaffolds [`examples/M3eExpressivePrimitives.tsx`](./examples/M3eExpressivePrimitives.tsx) into your shared components folder matching your project aliases.
+
+### Manual Setup (Optional)
+If you prefer to wire the starters yourself without an agent:
 1. Install the M3E Web Components & React wrappers (optional if using pure CSS + Tailwind):
    ```bash
    npm install @m3e/react @m3e/web
    ```
 2. Copy [`examples/m3e-expressive.css`](./examples/m3e-expressive.css) into your global stylesheet (`globals.css`).
 3. Copy [`examples/M3eExpressivePrimitives.tsx`](./examples/M3eExpressivePrimitives.tsx) into your shared components folder.
-4. Prompt your coding agent:
-   > "Use the `m3-expressive` skill to design and implement `<your screen/component>` with connected segmented tiles, organic shape medallions, and verified light/dark contrast."
 
 ## Highlights from the Failure Playbook
 

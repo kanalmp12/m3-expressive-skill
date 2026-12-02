@@ -52,14 +52,17 @@ Read [references/failure-playbook.md](./references/failure-playbook.md) before w
 
 When asked to design, build, or redesign a screen/component in Material 3 Expressive:
 
-1. **Load only the relevant reference file(s):**
+1. **First-Time Project Bootstrap (Automatic):**
+   On first use in a target workspace, inspect the project (`package.json`, global CSS, and shared components directory) before writing UI code:
+   - **Packages (React / Next.js apps):** If `@m3e/react` or `@m3e/web` is missing from `package.json` and the app uses React/Next.js components (`M3eShapeMedallion`, `<M3eTheme>`, `<M3eBottomSheet>`), install `@m3e/react` and `@m3e/web` automatically using the repo's package manager (`npm`, `pnpm`, `yarn`, or `bun` — skip if building a pure CSS/HTML site or if the user prefers zero dependencies).
+   - **CSS Utilities:** Check if `.m3e-segmented-tile` and `--m3e-spring-spatial-fast` already exist in the project's global stylesheet (e.g. `src/app/globals.css`, `app/globals.css`, or `src/index.css`). If missing, automatically import or merge [examples/m3e-expressive.css](./examples/m3e-expressive.css).
+   - **React Primitives:** If `M3eSegmentedSection` / `M3eShapeMedallion` / `useMouseDragScroll` do not exist in the project yet, scaffold [examples/M3eExpressivePrimitives.tsx](./examples/M3eExpressivePrimitives.tsx) into the project's shared components directory matching its existing conventions and path aliases.
+2. **Load only the relevant reference file(s):**
    - Auditing or debugging M3E bugs / dark-mode contrast / Shadow DOM issues → [references/failure-playbook.md](./references/failure-playbook.md)
    - Setting up color ramps, dark mode, or `<m3e-theme>` → [references/color-and-dark-mode.md](./references/color-and-dark-mode.md)
    - Building segmented stacks, shape medallions, motion, or responsive layouts → [references/shapes-motion-and-layout.md](./references/shapes-motion-and-layout.md)
    - Building bottom sheets, native `<dialog>` sheets, forms, toggles, or draggable chip rails → [references/web-components-and-forms.md](./references/web-components-and-forms.md)
    - Configuring typography, emphasized roles, or tall scripts (Thai / SEA / CJK) → [references/typography-and-scripts.md](./references/typography-and-scripts.md)
-2. **Start from proven drop-in primitives:**
-   - Copy or adapt [examples/m3e-expressive.css](./examples/m3e-expressive.css) and [examples/M3eExpressivePrimitives.tsx](./examples/M3eExpressivePrimitives.tsx) rather than inventing ad-hoc card/pill CSS.
 3. **Apply the Anti-Slop Redline Pass:**
    - Remove unnecessary wrapper borders, nested boxes inside boxes, decorative icons, and redundant helper text.
    - Verify `48×48px` minimum touch targets, `16px` (`text-base`) minimum font size on form inputs (prevents iOS zoom), `tabular-nums` on counters/timers, and `currentColor` on monochrome brand SVGs.
