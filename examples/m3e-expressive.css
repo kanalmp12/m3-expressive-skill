@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Material 3 Expressive (M3E) Starter CSS Utilities
+   - Spatial vs Effects spring tokens
+   - Anti-flicker tactile pill & card morphs
+   - Connected vertical segmented tiles (.m3e-segmented-tile)
+   - Connected horizontal button groups (.m3e-connected-h)
+   - Full-height <dialog> mobile bottom sheet & @m3e/web slot fix
+   - Tall-script (Thai/SEA) typography safety & reduced-motion support
+   ========================================================================== */
+
+:root {
+  /* Spatial Springs (controlled overshoot for transform ONLY — never border-radius) */
+  --m3e-spring-spatial-fast: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --m3e-spring-spatial-default: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --m3e-spring-spatial-slow: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+
+  /* Effects Springs (no bounce — color, opacity, background) */
+  --m3e-spring-effects-fast: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --m3e-spring-effects-default: cubic-bezier(0.34, 0.8, 0.34, 1);
+  --m3e-spring-effects-slow: cubic-bezier(0.34, 0.88, 0.34, 1);
+
+  /* Semantic Success Tokens (decoupled from <m3e-theme> brand seed overrides) */
+  --m3e-success-container: #e6f4ea;
+  --m3e-on-success-container: #137333;
+  --m3e-success-solid: #188038;
+}
+
+:root:where([data-theme="dark"], .dark) {
+  --m3e-success-container: rgba(52, 168, 83, 0.18);
+  --m3e-on-success-container: #86efac;
+  --m3e-success-solid: #188038;
+}
+
+/* Tall-script safety (preserve stacked upper/lower vowels & tone marks) */
+.thai-safe {
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* Organic <m3e-shape> host wrapper: never put box-shadow on clip-path hosts */
+.m3e-shape-host {
+  --m3e-shape-transition: clip-path 560ms var(--m3e-spring-spatial-fast);
+}
+
+/* Anti-flicker tactile pill morph:
+   Use a non-overshooting decelerate curve for border-radius so pills never snap to 0px,
+   and trigger morph on :active press rather than :hover. */
+.m3e-morph-pill {
+  transition:
+    border-radius 240ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    transform 380ms var(--m3e-spring-spatial-fast),
+    background-color 160ms var(--m3e-spring-effects-fast),
+    color 160ms var(--m3e-spring-effects-fast);
+}
+
+.m3e-morph-pill:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+/* Expressive tile morph on press */
+.m3e-morph-tile {
+  transition:
+    border-radius 240ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    transform 360ms var(--m3e-spring-spatial-fast),
+    background-color 160ms var(--m3e-spring-effects-fast);
+}
+
+.m3e-morph-tile:active:not(:disabled) {
+  border-radius: 18px;
+  transform: scale(0.988);
+}
+
+/* Connected vertical segmented stack (Android 16 / M3E tile groups, gap-[3px]) */
+.m3e-segmented-tile {
+  transition:
+    border-radius 240ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    background-color 160ms var(--m3e-spring-effects-fast);
+}
+
+.m3e-segmented-tile[data-seg-pos="single"] {
+  border-radius: 28px;
+}
+
+.m3e-segmented-tile[data-seg-pos="first"] {
+  border-radius: 28px 28px 6px 6px;
+}
+
+.m3e-segmented-tile[data-seg-pos="middle"] {
+  border-radius: 6px;
+}
+
+.m3e-segmented-tile[data-seg-pos="last"] {
+  border-radius: 6px 6px 28px 28px;
+}
+
+.m3e-segmented-tile[data-seg-interactive="true"]:active {
+  border-radius: 18px;
+}
+
+/* Connected horizontal M3E button group */
+.m3e-connected-h {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+}
+
+.m3e-connected-h > .m3e-connected-item {
+  border-radius: 6px;
+  transition:
+    border-radius 360ms var(--m3e-spring-spatial-fast),
+    background-color 160ms var(--m3e-spring-effects-fast),
+    color 160ms var(--m3e-spring-effects-fast),
+    transform 360ms var(--m3e-spring-spatial-fast);
+}
+
+.m3e-connected-h > .m3e-connected-item:first-child {
+  border-radius: 9999px 6px 6px 9999px;
+}
+
+.m3e-connected-h > .m3e-connected-item:last-child {
+  border-radius: 6px 9999px 9999px 6px;
+}
+
+.m3e-connected-h > .m3e-connected-item:only-child {
+  border-radius: 9999px;
+}
+
+.m3e-connected-h > .m3e-connected-item:active:not(:disabled) {
+  border-radius: 12px;
+  transform: scale(0.97);
+}
+
+/* Smooth <details> height expansion */
+.m3e-details-expand {
+  interpolate-size: allow-keywords;
+}
+
+/* @m3e/web bottom-sheet header spacing override (prevents double 16px+8px gap) */
+m3e-bottom-sheet.m3e-compact-sheet > [slot="header"] {
+  margin-block-end: 8px;
+}
+
+/* Full-height native <dialog> mobile sheet with scroll-chain prevention */
+.m3e-mobile-sheet:modal {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: 100%;
+  height: min(94dvh, calc(100dvh - 1.5rem));
+  max-height: 94dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  overscroll-behavior: contain;
+}
+
+.m3e-mobile-sheet::backdrop {
+  background: rgba(0, 0, 0, 0.56);
+  overscroll-behavior: contain;
+}
+
+/* Mandatory minimum touch target guard on coarse pointers */
+@media (pointer: coarse) {
+  button,
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  [role="button"] {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Accessibility: honor reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .m3e-shape-host {
+    --m3e-shape-transition: none;
+  }
+
+  .m3e-morph-pill,
+  .m3e-morph-tile,
+  .m3e-segmented-tile,
+  .m3e-connected-h > .m3e-connected-item {
+    transition: none !important;
+    transform: none !important;
+  }
+}

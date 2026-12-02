@@ -1,0 +1,82 @@
+# Material 3 Expressive (`m3-expressive`) Agent Skill
+
+A production-hardened **Material 3 Expressive (M3E)** skill for AI coding agents and human collaborators building web apps and mobile-first interfaces with **React, Next.js, Tailwind CSS v4, and `@m3e/react` / `@m3e/web`**.
+
+Distilled from real-world shipping failures, dark-mode contrast regressions, Shadow DOM traps, and iterative UI audits — so teams and AI agents ship authentic Material 3 Expressive craft on the first pass instead of generic AI-generated boxes.
+
+## What Is Inside
+
+```text
+m3-expressive-skill/
+├── SKILL.md                              # Core rules, workflow, and progressive disclosure index
+├── references/
+│   ├── failure-playbook.md               # 12 real production failure post-mortems & exact fixes
+│   ├── color-and-dark-mode.md            # Semantic tokens, <m3e-theme> traps, dark-mode contrast guards
+│   ├── shapes-motion-and-layout.md       # 35-shape system, segmented stacks, springs, anti-flicker rules
+│   ├── web-components-and-forms.md       # @m3e/web Shadow DOM, sheets, inset rings, forms, mouse drag rails
+│   └── typography-and-scripts.md         # 30-style M3E type scale & tall-script (Thai/SEA/CJK) readability
+└── examples/
+    ├── m3e-expressive.css                # Drop-in CSS utilities (.m3e-segmented-tile, .m3e-connected-h, springs)
+    └── M3eExpressivePrimitives.tsx       # Drop-in React primitives (M3eSegmentedSection, M3eShapeMedallion, useMouseDragScroll)
+```
+
+## Installation
+
+### Option 1: Project-Scoped (Recommended for Collaborators)
+Add this skill to your repository so every collaborator and agent automatically inherits the same Material 3 Expressive standards:
+
+```bash
+# Antigravity / standard .agents workspace
+git clone https://github.com/kanalmp12/m3-expressive-skill.git .agents/skills/m3-expressive
+```
+
+Or copy the folder into your team repo without nested `.git` metadata:
+
+```bash
+git clone --depth 1 https://github.com/kanalmp12/m3-expressive-skill.git /tmp/m3-expressive
+rm -rf /tmp/m3-expressive/.git
+mkdir -p .agents/skills
+mv /tmp/m3-expressive .agents/skills/m3-expressive
+```
+
+### Option 2: Machine-Global Installation
+
+```bash
+# Antigravity global skills
+git clone https://github.com/kanalmp12/m3-expressive-skill.git ~/.gemini/config/skills/m3-expressive
+
+# Claude Code / Codex / Cursor (adjust path to your agent's skills directory)
+git clone https://github.com/kanalmp12/m3-expressive-skill.git ~/.claude/skills/m3-expressive
+```
+
+### Option 3: `skills` CLI
+
+```bash
+npx skills add kanalmp12/m3-expressive-skill
+```
+
+## Quickstart in Your Web App
+
+1. Install the M3E Web Components & React wrappers (optional if using pure CSS + Tailwind):
+   ```bash
+   npm install @m3e/react @m3e/web
+   ```
+2. Copy [`examples/m3e-expressive.css`](./examples/m3e-expressive.css) into your global stylesheet (`globals.css`).
+3. Copy [`examples/M3eExpressivePrimitives.tsx`](./examples/M3eExpressivePrimitives.tsx) into your shared components folder.
+4. Prompt your coding agent:
+   > "Use the `m3-expressive` skill to design and implement `<your screen/component>` with connected segmented tiles, organic shape medallions, and verified light/dark contrast."
+
+## Highlights from the Failure Playbook
+
+Every rule in [`references/failure-playbook.md`](./references/failure-playbook.md) exists because it broke in real life:
+
+- **`<m3e-theme>` Dark-Mode Token Clashes:** Why `bg-primary-container` and `text-on-primary-container` can become unreadable in Dark Mode with warm/yellow seed colors, and how to isolate semantic tokens.
+- **Hover Morph Flicker & Zero-Radius Snapping:** Why animating `rounded-full` (`9999px`) with a bouncing spring breaks corner rendering and causes hover boundary oscillation.
+- **`<m3e-shape>` Square Shadow Artifacts:** Why `box-shadow` draws a rectangle around `clip-path` shapes.
+- **`@m3e/web` Bottom Sheet SVG Click Hijacking:** Why clicking an `<svg>` icon inside `slot="header"` silently fails (`SVGElement` vs `HTMLElement` check) and the exact 2-class fix.
+- **Clipped Focus Rings & Double Outlines:** Switching to `ring-inset` inside scroll panes and reconciling global `:focus-visible` with Tailwind focus rings.
+- **Desktop Mouse Drag-to-Scroll:** Adding 4px-threshold pointer dragging + non-passive wheel scrolling to horizontal chip rails without breaking chip clicks.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).

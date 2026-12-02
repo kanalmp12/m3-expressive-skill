@@ -1,0 +1,69 @@
+---
+name: m3-expressive
+description: >-
+  Production-tested Material 3 Expressive (M3E) design and engineering skill for
+  web apps and mobile-first React / Next.js / Tailwind CSS / @m3e/web projects.
+  Use when designing, building, auditing, or unslopping interfaces with Material
+  3 Expressive — including connected segmented tile stacks, organic shape
+  medallions, expressive spring motion, light/dark dynamic theming, bottom
+  sheets, forms, icons, and share graphics. Captures real production failure
+  post-mortems so agents ship authentic M3E craft instead of generic AI slop.
+---
+
+# Material 3 Expressive (M3E) — Production Web & App Skill
+
+Build authentic **Material 3 Expressive** interfaces (inspired by Android 16 / Google M3E) that look crafted, feel tactile, pass WCAG AA contrast in both Light and Dark themes, and avoid every common Shadow DOM, CSS cascade, and "AI slop" trap.
+
+## Core Design Direction
+
+Material 3 Expressive is **not** "rounded cards with a bright gradient." Real M3E is built from five structural pillars:
+
+1. **Connected Tonal Architecture:** Group related rows, settings, or form inputs into **connected segmented tile stacks** (`28px` outer corners, `6px` inner corners, `3px` seam gaps) and **connected horizontal button groups** (`9999px` outer caps, `6px` inner seams) instead of scattering floating hairline-bordered boxes.
+2. **Intentional Organic Shapes:** Use M3E's 35-shape system (`7-sided-cookie`, `4-leaf-clover`, `sunny`, `soft-burst`, `very-sunny`, `8-leaf-clover`, `pill`) as purposeful focal medallions (`M3eShapeMedallion`), never decorative clutter.
+3. **Quiet Chrome, One Bright Moment:** Keep surfaces neutral/warm tonal steps (`surface`, `surface-container-low`, `surface-container`, `surface-container-high`, `surface-container-highest`) and reserve saturated brand color for the primary CTA, active selection, or focal medallion.
+4. **Separated Motion Physics:** Use **Spatial** springs (gentle bounce) strictly for `transform` (`scale` / `translate`), **no-overshoot curves** for `border-radius` morphs, and **Effects** springs (no bounce) for color and opacity. Always honor `prefers-reduced-motion`.
+5. **Dual-Theme Contrast Discipline:** Verify every surface, icon, badge, and focus ring in **both Light and Dark modes** at Desktop and Mobile (`390×844`) viewports before declaring work done.
+
+---
+
+## Non-Negotiable Rules (Learned from Production Failures)
+
+Read [references/failure-playbook.md](./references/failure-playbook.md) before writing complex M3E components. The top rules that prevent 90% of regressions:
+
+1. **Never trust `<m3e-theme>` dynamic `primary-container` / `secondary-container` blindly in Dark Mode:**
+   - `<m3e-theme color="#...">` overrides `--md-sys-color-*` at runtime. With yellow/warm seeds, `primary-container` can remain bright yellow and `on-primary-container` dark espresso even in Dark Mode, while `secondary-container` shifts to muddy olive-tan instead of semantic green.
+   - **Rule:** Never place `text-on-primary-container` on a neutral surface (`surface-container-*`). Never put an arbitrary colored icon (like `text-error`) inside `bg-primary-container`. For brand medallions, pass explicit paired `containerColor` + `color` (e.g., `#FBBC04` + `#2B1D00`). Keep semantic status hues (`success`, `warning`, `error`) in independent CSS tokens.
+2. **Never put `box-shadow` on `<m3e-shape>` / `M3eShapeMedallion`:**
+   - `<m3e-shape>` clips via Shadow DOM `clip-path`, while host `box-shadow` renders as an ugly rectangular square around the organic shape. Use tonal contrast or `filter: drop-shadow(...)`.
+3. **Never morph `border-radius` from `9999px` on `:hover` with a bouncing spring:**
+   - Overshooting `9999px → 16px` snaps past `0px` into sharp squares, and shrinking hit-boxes on `:hover` causes infinite flicker loops. Morph bounded radii (`28px → 18px`) on **`:active` (press)** or **selected state** using a non-overshooting curve (`cubic-bezier(0.2, 0.9, 0.3, 1)`).
+4. **Always use `ring-inset` inside scrollable containers & eliminate double focus rings:**
+   - Outer `ring-2` gets clipped by `overflow-y-auto`. Always use `ring-inset ring-2` on full-width tiles/inputs, and pair with `focus:outline-none` on inner inputs when replacing a global `:focus-visible` outline so two concentric strokes never collide.
+5. **Fix `@m3e/web` Bottom Sheet header `<svg>` click-hijacking and slot margin:**
+   - `@m3e/web/bottom-sheet` ignores clicks on `SVGElement` targets inside `slot="header"`. Always add `handle-touch` and `[&_svg]:pointer-events-none` on header buttons, and override `m3e-bottom-sheet > [slot="header"] { margin-block-end: 8px; }`.
+6. **Make horizontal chip rails mouse-draggable on desktop:**
+   - Plain `overflow-x-auto` cannot be dragged with a mouse. Always attach pointer drag-to-scroll (4px drag threshold + click suppression on release + `cursor-grab`) and non-passive vertical-to-horizontal `wheel` scrolling. See [examples/M3eExpressivePrimitives.tsx](./examples/M3eExpressivePrimitives.tsx).
+7. **Zero AI-Slop Tells:**
+   - Ban bent `border-l-[3px]` stripes on rounded cards, decorative `Sparkles` icons, redundant explainer paragraphs under clear titles, hardcoded `#0F172A` monochrome SVG fills (use `currentColor`), browser diagonal textarea resize hatches (use `resize-none [field-sizing:content]`), and unverified `inverse-surface` + `text-white` pairs.
+
+---
+
+## Step-by-Step Workflow
+
+When asked to design, build, or redesign a screen/component in Material 3 Expressive:
+
+1. **Load only the relevant reference file(s):**
+   - Auditing or debugging M3E bugs / dark-mode contrast / Shadow DOM issues → [references/failure-playbook.md](./references/failure-playbook.md)
+   - Setting up color ramps, dark mode, or `<m3e-theme>` → [references/color-and-dark-mode.md](./references/color-and-dark-mode.md)
+   - Building segmented stacks, shape medallions, motion, or responsive layouts → [references/shapes-motion-and-layout.md](./references/shapes-motion-and-layout.md)
+   - Building bottom sheets, native `<dialog>` sheets, forms, toggles, or draggable chip rails → [references/web-components-and-forms.md](./references/web-components-and-forms.md)
+   - Configuring typography, emphasized roles, or tall scripts (Thai / SEA / CJK) → [references/typography-and-scripts.md](./references/typography-and-scripts.md)
+2. **Start from proven drop-in primitives:**
+   - Copy or adapt [examples/m3e-expressive.css](./examples/m3e-expressive.css) and [examples/M3eExpressivePrimitives.tsx](./examples/M3eExpressivePrimitives.tsx) rather than inventing ad-hoc card/pill CSS.
+3. **Apply the Anti-Slop Redline Pass:**
+   - Remove unnecessary wrapper borders, nested boxes inside boxes, decorative icons, and redundant helper text.
+   - Verify `48×48px` minimum touch targets, `16px` (`text-base`) minimum font size on form inputs (prevents iOS zoom), `tabular-nums` on counters/timers, and `currentColor` on monochrome brand SVGs.
+4. **Verify in a real browser across 4 matrices:**
+   - Desktop (`1280×800` or `1440×900`) — Light & Dark modes.
+   - Mobile (`390×844`) — Light & Dark modes.
+   - Test actual interactions: active press/toggle states, sheet header close buttons (clicking directly on the SVG icon), keyboard focus rings, horizontal rail mouse drag + chip click, and zero console/page errors.
