@@ -20,13 +20,29 @@ Real production views built using these M3 Expressive tokens, connected segmente
 | ![Mobile Dark Menu Sheet](./assets/showcase-mobile-sheet-dark.png) | ![Story Share Card](./assets/showcase-story-card.png) |
 | Dark-mode tonal tiles, circular header pills (`handle-touch`), organic Explore medallions & `.m3e-segmented-tile` | Scalloped cookie avatar frame, `28px` tonal cards, warm/dark palette & Canvas 2D export parity |
 
+## Without vs. With This Skill (Real Web Traps Caught)
+
+| Task / Scenario | Unassisted Model Output | With `m3-expressive` |
+| :--- | :--- | :--- |
+| **Warm/yellow `<m3e-theme>` in Dark Mode** | Uses `text-error` or `text-on-primary-container` on dark tiles → pale pink-on-yellow hearts or invisible dark-brown icons | Pairs `#FBBC04` + `#2B1D00` explicitly, keeps dark neutral inks readable (`text-on-surface`), isolates semantic green tokens |
+| **Animated pill morph button** | Animates `rounded-full` (`9999px`) on `:hover` with a bouncy spring → jagged `0px` square snap & cursor flicker | Morphs bounded radii (`28px → 18px`) on `:active` press using a no-overshoot curve while reserving bounce strictly for `scale` |
+| **Organic `<m3e-shape>` medallion elevation** | Adds Tailwind `shadow-md` → draws an ugly rectangular shadow box around the clover/cookie clip-path | Keeps `<m3e-shape>` shadow-free (`drop-shadow` or tonal step contrast) so organic contours stay crisp |
+| **`M3eBottomSheet` header close/toggle icon** | Plain button inside `slot="header"` → clicks on the `<svg>` icon silently swallowed by drag handler | Adds `handle-touch [&_svg]:pointer-events-none` and overrides double `16px` slot margin cleanly |
+| **Focus & selection rings inside scroll panes** | Outset `ring-2` + global `:focus-visible` → left/right strokes sliced off by `overflow-y-auto` & double outlines | Uses `ring-inset ring-2`, `focus:outline-none` inside `focus-within:ring-inset` tiles, and native `peer-focus-visible` toggles |
+| **Horizontal quick-note chip strip** | Plain `overflow-x-auto` → touch-only; desktop mouse drags select text or misfire chip clicks | Scaffolds `useMouseDragScroll()` (`4px` drag threshold, click suppression, non-passive vertical-to-horizontal wheel scroll) |
+| **Sibling component choice & M3E dimensions** | Guesses plausible radii/heights or stacks generic hairline boxes | Checks sibling-choice matrix (`components-and-geometry.md`), welds rows into `.m3e-segmented-tile`, and labels custom choices clearly |
+
 ## What Is Inside
 
 ```text
 m3-expressive-skill/
-├── SKILL.md                              # Core rules, workflow, and progressive disclosure index
+├── .claude-plugin/
+│   ├── marketplace.json                  # Claude Code marketplace catalog manifest
+│   └── plugin.json                       # Claude Code plugin metadata
+├── SKILL.md                              # Core rules, spec contract, bootstrap workflow & checklist
 ├── assets/                               # Showcase screenshots & composite hero banner
 ├── references/
+│   ├── components-and-geometry.md        # Sibling-choice matrix, exact M3E dp/px tables & restraint rules
 │   ├── failure-playbook.md               # 12 real production failure post-mortems & exact fixes
 │   ├── color-and-dark-mode.md            # Semantic tokens, <m3e-theme> traps, dark-mode contrast guards
 │   ├── shapes-motion-and-layout.md       # 35-shape system, segmented stacks, springs, anti-flicker rules
@@ -70,6 +86,13 @@ git clone https://github.com/kanalmp12/m3-expressive-skill.git ~/.claude/skills/
 
 ```bash
 npx skills add kanalmp12/m3-expressive-skill
+```
+
+### Option 4: Claude Code Marketplace
+
+```bash
+claude plugin marketplace add kanalmp12/m3-expressive-skill
+claude plugin install m3-expressive@m3-expressive
 ```
 
 ## Quickstart in Your Web App

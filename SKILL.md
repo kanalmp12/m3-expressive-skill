@@ -16,13 +16,19 @@ Build authentic **Material 3 Expressive** interfaces (inspired by Android 16 / G
 
 ## Core Design Direction
 
+M3 Expressive is an **evolution of Material 3** (not "M4"), backed by 46 research studies showing up to `4×` faster visual scanning when key controls break surrounding shape and contrast. Every expressive flourish must direct attention to what matters on screen — if it does not, strip it out.
+
 Material 3 Expressive is **not** "rounded cards with a bright gradient." Real M3E is built from five structural pillars:
 
 1. **Connected Tonal Architecture:** Group related rows, settings, or form inputs into **connected segmented tile stacks** (`28px` outer corners, `6px` inner corners, `3px` seam gaps) and **connected horizontal button groups** (`9999px` outer caps, `6px` inner seams) instead of scattering floating hairline-bordered boxes.
-2. **Intentional Organic Shapes:** Use M3E's 35-shape system (`7-sided-cookie`, `4-leaf-clover`, `sunny`, `soft-burst`, `very-sunny`, `8-leaf-clover`, `pill`) as purposeful focal medallions (`M3eShapeMedallion`), never decorative clutter.
-3. **Quiet Chrome, One Bright Moment:** Keep surfaces neutral/warm tonal steps (`surface`, `surface-container-low`, `surface-container`, `surface-container-high`, `surface-container-highest`) and reserve saturated brand color for the primary CTA, active selection, or focal medallion.
+2. **Intentional Organic Shapes:** Use M3E's 35-shape system (`7-sided-cookie`, `4-leaf-clover`, `sunny`, `soft-burst`, `very-sunny`, `8-leaf-clover`, `pill`) as purposeful focal medallions (`M3eShapeMedallion`) — never decorative clutter or polygons around text-heavy paragraphs.
+3. **Quiet Chrome, One Bright Moment:** Keep surfaces neutral/warm tonal steps (`surface`, `surface-container-low`, `surface-container`, `surface-container-high`, `surface-container-highest`) and reserve saturated brand color for the primary CTA, active selection, or 1–2 hero moments per screen.
 4. **Separated Motion Physics:** Use **Spatial** springs (gentle bounce) strictly for `transform` (`scale` / `translate`), **no-overshoot curves** for `border-radius` morphs, and **Effects** springs (no bounce) for color and opacity. Always honor `prefers-reduced-motion`.
 5. **Dual-Theme Contrast Discipline:** Verify every surface, icon, badge, and focus ring in **both Light and Dark modes** at Desktop and Mobile (`390×844`) viewports before declaring work done.
+
+### Spec vs. Design Decision Contract
+
+Do not invent plausible-sounding Material dimensions or timings and pass them off as official spec. Look up component choice, container heights, corners, typography, and springs in `./references/*`. When specifying something M3 does not fix (for example, an internal grid gap or stagger delay), explicitly distinguish **From M3** vs. **Project design decision**.
 
 ---
 
@@ -58,6 +64,7 @@ When asked to design, build, or redesign a screen/component in Material 3 Expres
    - **CSS Utilities:** Check if `.m3e-segmented-tile` and `--m3e-spring-spatial-fast` already exist in the project's global stylesheet (e.g. `src/app/globals.css`, `app/globals.css`, or `src/index.css`). If missing, automatically import or merge [examples/m3e-expressive.css](./examples/m3e-expressive.css).
    - **React Primitives:** If `M3eSegmentedSection` / `M3eShapeMedallion` / `useMouseDragScroll` do not exist in the project yet, scaffold [examples/M3eExpressivePrimitives.tsx](./examples/M3eExpressivePrimitives.tsx) into the project's shared components directory matching its existing conventions and path aliases.
 2. **Load only the relevant reference file(s):**
+   - Choosing between sibling components & looking up exact M3E geometry (`dp`/`px`) → [references/components-and-geometry.md](./references/components-and-geometry.md)
    - Auditing or debugging M3E bugs / dark-mode contrast / Shadow DOM issues → [references/failure-playbook.md](./references/failure-playbook.md)
    - Setting up color ramps, dark mode, or `<m3e-theme>` → [references/color-and-dark-mode.md](./references/color-and-dark-mode.md)
    - Building segmented stacks, shape medallions, motion, or responsive layouts → [references/shapes-motion-and-layout.md](./references/shapes-motion-and-layout.md)

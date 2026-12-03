@@ -1,0 +1,29 @@
+{
+  "name": "m3-expressive",
+  "id": "m3-expressive",
+  "owner": { "name": "kanalmp12" },
+  "metadata": {
+    "description": "Production-tested Material 3 Expressive design & engineering skill for React, Next.js, Tailwind CSS v4, and @m3e/web.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "m3-expressive",
+      "source": "./",
+      "description": "Material 3 Expressive skill with connected segmented tiles, organic shape medallions, dark-mode contrast guards, 12 production failure post-mortems, and drop-in web starters.",
+      "version": "1.1.0",
+      "author": { "name": "kanalmp12" },
+      "keywords": [
+        "material-design",
+        "material-3-expressive",
+        "m3e",
+        "ui",
+        "react",
+        "nextjs",
+        "tailwindcss",
+        "design-system"
+      ],
+      "category": "design"
+    }
+  ]
+}

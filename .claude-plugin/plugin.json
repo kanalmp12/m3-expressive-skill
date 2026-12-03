@@ -1,0 +1,18 @@
+{
+  "name": "m3-expressive",
+  "description": "Production-tested Material 3 Expressive (M3E) design & engineering skill for web apps and mobile-first React / Next.js / Tailwind CSS v4 / @m3e/web projects.",
+  "version": "1.1.0",
+  "author": { "name": "kanalmp12" },
+  "license": "MIT",
+  "keywords": [
+    "material-design",
+    "material-3-expressive",
+    "m3e",
+    "ui",
+    "react",
+    "nextjs",
+    "tailwindcss",
+    "web-components"
+  ],
+  "skills": ["./"]
+}
