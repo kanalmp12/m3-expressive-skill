@@ -47,6 +47,7 @@ m3-expressive-skill/
 │   ├── spacing-shape-and-readability.md  # 4px spacing scale, per-component corner shapes, contrast & readability checks
 │   ├── dos-and-donts.md                  # Quick Do / Don't tables by topic
 │   ├── testing-and-verification.md       # Test matrix, grep audits, interaction checks, Playwright hooks
+│   ├── self-learning.md                  # Protocol for capturing new verified failures & updating the skill
 │   ├── failure-playbook.md               # 12 real production failure post-mortems & exact fixes
 │   ├── color-and-dark-mode.md            # Semantic tokens, <m3e-theme> traps, dark-mode contrast guards
 │   ├── shapes-motion-and-layout.md       # 35-shape system, segmented stacks, springs, anti-flicker rules

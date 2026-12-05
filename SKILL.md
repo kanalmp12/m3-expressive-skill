@@ -72,6 +72,7 @@ When asked to design, build, or redesign a screen/component in Material 3 Expres
    - Product direction, neutral ramps, copy/icon/chart craft & anti-slop rules → [references/craft-and-unslop.md](./references/craft-and-unslop.md)
    - Choosing between sibling components & looking up exact M3E geometry (`dp`/`px`) → [references/components-and-geometry.md](./references/components-and-geometry.md)
    - Fast scan of what to do and avoid → [references/dos-and-donts.md](./references/dos-and-donts.md)
+   - Capturing new failures and updating this skill → [references/self-learning.md](./references/self-learning.md)
    - Spacing scale, component corner shapes, contrast and readability checks → [references/spacing-shape-and-readability.md](./references/spacing-shape-and-readability.md)
    - Test matrix, grep audits, interaction checks, Playwright hooks → [references/testing-and-verification.md](./references/testing-and-verification.md)
    - Auditing or debugging M3E bugs / dark-mode contrast / Shadow DOM issues → [references/failure-playbook.md](./references/failure-playbook.md)
@@ -87,3 +88,5 @@ When asked to design, build, or redesign a screen/component in Material 3 Expres
    - Desktop (`1280×800` or `1440×900`) — Light & Dark modes.
    - Mobile (`390×844`) — Light & Dark modes.
    - Test actual interactions: active press/toggle states, sheet header close buttons (clicking directly on the SVG icon), keyboard focus rings, horizontal rail mouse drag + chip click, and zero console/page errors.
+6. **Learn & Update This Skill (When New Traps Surface):**
+   - Whenever you hit and verify a new M3E / `@m3e/web` / dark-mode failure or receive a user UI correction not yet covered here, follow [references/self-learning.md](./references/self-learning.md) to route the verified fix into the matching reference file (and ask before writing to a global skill folder or pushing upstream).
