@@ -65,6 +65,8 @@ When asked to design, build, or redesign a screen/component in Material 3 Expres
    - **React Primitives:** If `M3eSegmentedSection` / `M3eShapeMedallion` / `useMouseDragScroll` do not exist in the project yet, scaffold [examples/M3eExpressivePrimitives.tsx](./examples/M3eExpressivePrimitives.tsx) into the project's shared components directory matching its existing conventions and path aliases.
 2. **Load only the relevant reference file(s):**
    - Choosing between sibling components & looking up exact M3E geometry (`dp`/`px`) → [references/components-and-geometry.md](./references/components-and-geometry.md)
+   - Fast scan of what to do and avoid → [references/dos-and-donts.md](./references/dos-and-donts.md)
+   - Test matrix, grep audits, interaction checks, Playwright hooks → [references/testing-and-verification.md](./references/testing-and-verification.md)
    - Auditing or debugging M3E bugs / dark-mode contrast / Shadow DOM issues → [references/failure-playbook.md](./references/failure-playbook.md)
    - Setting up color ramps, dark mode, or `<m3e-theme>` → [references/color-and-dark-mode.md](./references/color-and-dark-mode.md)
    - Building segmented stacks, shape medallions, motion, or responsive layouts → [references/shapes-motion-and-layout.md](./references/shapes-motion-and-layout.md)
@@ -73,7 +75,7 @@ When asked to design, build, or redesign a screen/component in Material 3 Expres
 3. **Apply the Anti-Slop Redline Pass:**
    - Remove unnecessary wrapper borders, nested boxes inside boxes, decorative icons, and redundant helper text.
    - Verify `48×48px` minimum touch targets, `16px` (`text-base`) minimum font size on form inputs (prevents iOS zoom), `tabular-nums` on counters/timers, and `currentColor` on monochrome brand SVGs.
-4. **Verify in a real browser across 4 matrices:**
+4. **Verify in a real browser across 4 matrices** (full checklist in [references/testing-and-verification.md](./references/testing-and-verification.md)):
    - Desktop (`1280×800` or `1440×900`) — Light & Dark modes.
    - Mobile (`390×844`) — Light & Dark modes.
    - Test actual interactions: active press/toggle states, sheet header close buttons (clicking directly on the SVG icon), keyboard focus rings, horizontal rail mouse drag + chip click, and zero console/page errors.

@@ -43,6 +43,8 @@ m3-expressive-skill/
 ├── assets/                               # Showcase screenshots & composite hero banner
 ├── references/
 │   ├── components-and-geometry.md        # Sibling-choice matrix, exact M3E dp/px tables & restraint rules
+│   ├── dos-and-donts.md                  # Quick Do / Don't tables by topic
+│   ├── testing-and-verification.md       # Test matrix, grep audits, interaction checks, Playwright hooks
 │   ├── failure-playbook.md               # 12 real production failure post-mortems & exact fixes
 │   ├── color-and-dark-mode.md            # Semantic tokens, <m3e-theme> traps, dark-mode contrast guards
 │   ├── shapes-motion-and-layout.md       # 35-shape system, segmented stacks, springs, anti-flicker rules
@@ -115,6 +117,17 @@ If you prefer to wire the starters yourself without an agent:
    ```
 2. Copy [`examples/m3e-expressive.css`](./examples/m3e-expressive.css) into your global stylesheet (`globals.css`).
 3. Copy [`examples/M3eExpressivePrimitives.tsx`](./examples/M3eExpressivePrimitives.tsx) into your shared components folder.
+
+## Updating
+
+| Install method | Update command |
+| :--- | :--- |
+| `git clone` | `git -C <skill-path> pull` |
+| Copied without `.git` | Re-copy the folder from this repo |
+| `skills` CLI | `npx skills update` |
+| Claude Code Marketplace | `claude plugin update m3-expressive@m3-expressive` |
+
+Updates are never automatic. Updating only changes the instructions your agent reads, never your app code.
 
 ## Highlights from the Failure Playbook
 
