@@ -38,6 +38,8 @@ grep -rnE '(^|[ "])ring-2' src
 
 ## 3. Visual Checks (per matrix cell)
 
+Full spacing, shape and contrast procedures: [spacing-shape-and-readability.md](./spacing-shape-and-readability.md).
+
 1. Every icon and label reaches `3:1` (icons, large text) or `4.5:1` (body text) against its own container.
 2. No icon uses `text-on-primary-container` on a neutral surface.
 3. Selected, focused and error strokes are fully visible on all four sides, including inside scroll containers.

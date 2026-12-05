@@ -43,6 +43,7 @@ m3-expressive-skill/
 ├── assets/                               # Showcase screenshots & composite hero banner
 ├── references/
 │   ├── components-and-geometry.md        # Sibling-choice matrix, exact M3E dp/px tables & restraint rules
+│   ├── spacing-shape-and-readability.md  # 4px spacing scale, per-component corner shapes, contrast & readability checks
 │   ├── dos-and-donts.md                  # Quick Do / Don't tables by topic
 │   ├── testing-and-verification.md       # Test matrix, grep audits, interaction checks, Playwright hooks
 │   ├── failure-playbook.md               # 12 real production failure post-mortems & exact fixes

@@ -66,6 +66,7 @@ When asked to design, build, or redesign a screen/component in Material 3 Expres
 2. **Load only the relevant reference file(s):**
    - Choosing between sibling components & looking up exact M3E geometry (`dp`/`px`) → [references/components-and-geometry.md](./references/components-and-geometry.md)
    - Fast scan of what to do and avoid → [references/dos-and-donts.md](./references/dos-and-donts.md)
+   - Spacing scale, component corner shapes, contrast and readability checks → [references/spacing-shape-and-readability.md](./references/spacing-shape-and-readability.md)
    - Test matrix, grep audits, interaction checks, Playwright hooks → [references/testing-and-verification.md](./references/testing-and-verification.md)
    - Auditing or debugging M3E bugs / dark-mode contrast / Shadow DOM issues → [references/failure-playbook.md](./references/failure-playbook.md)
    - Setting up color ramps, dark mode, or `<m3e-theme>` → [references/color-and-dark-mode.md](./references/color-and-dark-mode.md)
