@@ -74,6 +74,7 @@ When asked to design, build, or redesign a screen/component in Material 3 Expres
    - Fast scan of what to do and avoid → [references/dos-and-donts.md](./references/dos-and-donts.md)
    - Capturing new failures and updating this skill → [references/self-learning.md](./references/self-learning.md)
    - Spacing scale, component corner shapes, contrast and readability checks → [references/spacing-shape-and-readability.md](./references/spacing-shape-and-readability.md)
+   - Delegating parallel UI builds and browser verification to subagents → [references/subagent-orchestration.md](./references/subagent-orchestration.md)
    - Test matrix, grep audits, interaction checks, Playwright hooks → [references/testing-and-verification.md](./references/testing-and-verification.md)
    - Auditing or debugging M3E bugs / dark-mode contrast / Shadow DOM issues → [references/failure-playbook.md](./references/failure-playbook.md)
    - Setting up color ramps, dark mode, or `<m3e-theme>` → [references/color-and-dark-mode.md](./references/color-and-dark-mode.md)
@@ -84,7 +85,7 @@ When asked to design, build, or redesign a screen/component in Material 3 Expres
    - Remove unnecessary wrapper borders, nested boxes inside boxes, `transition-all`, gratuitous `animate-pulse`, emoji chrome, exclamation marks, and redundant helper text.
    - Verify `48×48px` minimum touch targets, `16px` (`text-base`) minimum font size on form inputs (prevents iOS zoom), `tabular-nums` with one number format, and `currentColor` on monochrome brand SVGs.
    - Run the **Template Check**: if swapping the product name still fits, push the product's own nouns, World ramp, and Signature detail harder.
-5. **Verify in a real browser across 4 matrices** (full checklist in [references/testing-and-verification.md](./references/testing-and-verification.md)):
+5. **Verify in a real browser across 4 matrices** (full checklist in [references/testing-and-verification.md](./references/testing-and-verification.md); if delegating build/verification to subagents, follow [references/subagent-orchestration.md](./references/subagent-orchestration.md)):
    - Desktop (`1280×800` or `1440×900`) — Light & Dark modes.
    - Mobile (`390×844`) — Light & Dark modes.
    - Test actual interactions: active press/toggle states, sheet header close buttons (clicking directly on the SVG icon), keyboard focus rings, horizontal rail mouse drag + chip click, and zero console/page errors.

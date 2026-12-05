@@ -45,6 +45,7 @@ m3-expressive-skill/
 │   ├── craft-and-unslop.md             # 5-line product direction, tinted neutral ramps, copy/icon/chart & motion craft
 │   ├── components-and-geometry.md        # Sibling-choice matrix, exact M3E dp/px tables & restraint rules
 │   ├── spacing-shape-and-readability.md  # 4px spacing scale, per-component corner shapes, contrast & readability checks
+│   ├── subagent-orchestration.md         # Rules for parallel coder & browser verification subagents
 │   ├── dos-and-donts.md                  # Quick Do / Don't tables by topic
 │   ├── testing-and-verification.md       # Test matrix, grep audits, interaction checks, Playwright hooks
 │   ├── self-learning.md                  # Protocol for capturing new verified failures & updating the skill
