@@ -13,30 +13,51 @@ Run this checklist before declaring any Material 3 Expressive screen done. Every
 
 Minimum run: 4 combinations (Desktop/Mobile x Light/Dark) per changed screen.
 
-## 2. Static Checks (command line)
+## 2. Code & Authentic M3E Component Audit (before visual check)
 
+Visual checks alone can be fooled by lookalike HTML/CSS. Verify in the source code and rendered DOM that components are real `@m3e/react` / `@m3e/web` primitives:
+
+### Static Build & Import Checks
 ```bash
 npx tsc --noEmit        # types
 npm run build           # production build catches SSR and "use client" mistakes
 npm run lint            # if configured
 ```
 
-Quick grep audits (should return nothing or only justified hits):
+1. **Verify real `@m3e/react` / `@m3e/web` imports exist** in changed components (`@m3e/react/theme`, `shape`, `bottom-sheet`, `dialog`, `tabs`, `chips`, `progress-indicator`, `loading-indicator`, `button`, `split-button`, `fab`, `checkbox`, `switch`, etc.):
+   ```bash
+   grep -rn "@m3e/react\|@m3e/web" src
+   ```
+2. **Verify `"use client"` at line 1** of every file importing `@m3e/*` (or calling `M3eTheme` / `M3eBottomSheet`).
+3. **Catch hand-rolled fake components & slop** (should return nothing, or only explicitly disclosed native fallbacks like `<dialog>`):
+   ```bash
+   # Fake hand-rolled widgets instead of real @m3e/react or native semantics
+   grep -rnE 'role="(dialog|checkbox|tablist|tab|progressbar|switch|slider)"' src
+   # Fake CSS spinner/pulse loaders instead of M3eLoadingIndicator / M3eLinearProgressIndicator
+   grep -rnE 'animate-(spin|pulse|ping)' src
+   # Hardcoded monochrome fills that vanish in dark mode
+   grep -rnE 'fill="#(0F172A|000|1F2937)"' src
+   # box-shadow on shape hosts
+   grep -rnE 'M3eShapeMedallion[^>]*shadow-' src
+   # Bent accent stripe slop
+   grep -rnE 'border-l-\[[0-9]+px\].*rounded' src
+   # bg-inverse-surface paired with text-white
+   grep -rnE 'bg-inverse-surface[^"]*text-white' src
+   # Outset rings inside scroll panes (review manually)
+   grep -rnE '(^|[ "])ring-2' src
+   # Catch-all transitions
+   grep -rnE 'transition-all' src
+   ```
 
-```bash
-# Hardcoded monochrome fills that vanish in dark mode
-grep -rnE 'fill="#(0F172A|000|1F2937)"' src
-# box-shadow on shape hosts
-grep -rnE 'M3eShapeMedallion[^>]*shadow-' src
-# Bent accent stripe slop
-grep -rnE 'border-l-\[[0-9]+px\].*rounded' src
-# bg-inverse-surface paired with text-white
-grep -rnE 'bg-inverse-surface[^"]*text-white' src
-# Outset rings inside scroll panes (review manually)
-grep -rnE '(^|[ "])ring-2' src
-# Fake hand-rolled widgets instead of real @m3e/react or native semantics
-grep -rnE 'role="(dialog|checkbox|tablist|progressbar)"' src
+### Live DOM Custom-Element Check (browser console)
+Confirm real `<m3e-*>` custom elements are upgraded with Shadow Roots on the rendered page rather than inert unknown tags or fake `<div>` clones:
+
+```js
+[...document.querySelectorAll('*')]
+  .filter((el) => el.tagName.startsWith('M3E-'))
+  .map((el) => ({ tag: el.tagName.toLowerCase(), hasShadowRoot: Boolean(el.shadowRoot) }));
 ```
+Every rendered `<m3e-*>` tag in that list must report `hasShadowRoot: true`.
 
 ## 3. Visual Checks (per matrix cell)
 
@@ -73,11 +94,16 @@ Full spacing, shape and contrast procedures: [spacing-shape-and-readability.md](
 Playwright sketch for the two regressions that bite most often:
 
 ```ts
-// 1. Header SVG click must reach the handler
+// 1. Assert real @m3e/web custom element upgraded with Shadow DOM
+await expect
+  .poll(() => page.locator('m3e-bottom-sheet').evaluate((el) => Boolean(el.shadowRoot)))
+  .toBe(true);
+
+// 2. Header SVG click must reach the handler
 await page.locator('[slot="header"] button svg').first().click();
 await expect(sheet).toBeHidden();
 
-// 2. Chip rail: drag must not click a chip
+// 3. Chip rail: drag must not click a chip
 const rail = page.locator('[data-chip-rail]');
 const box = (await rail.boundingBox())!;
 await page.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2);
@@ -90,4 +116,8 @@ await expect(textarea).toHaveValue('');
 
 ## 7. Reporting
 
-When finishing, state which routes, viewports and themes were actually inspected. Do not claim a matrix cell was verified if it was not.
+When finishing, state:
+- Which routes, viewports, and themes were actually inspected.
+- Which `@m3e/react` / `@m3e/web` components were verified in code and DOM (and any explicitly disclosed native primitive such as `<dialog>` or `<input type="checkbox">`).
+
+Do not claim a matrix cell or component check was verified if it was not.
