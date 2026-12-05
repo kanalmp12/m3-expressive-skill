@@ -30,7 +30,10 @@ Fast scan version of the rules. Reasons and fixes live in [failure-playbook.md](
 | Spatial springs for `transform` only | Overshooting curves on `border-radius` |
 | Effects springs (no bounce) for color and opacity | Bounce a fade |
 | Morph bounded radii (`28px -> 18px`) on `:active` or selection | Morph `9999px` on `:hover` |
+| Explicit transitions (`transition-colors`, `transition-[transform,opacity]`) | Use `transition-all` or animate `width`/`height`/`top`/`left` |
+| Reserve looping animation for real live/loading states | Add `animate-pulse`, `animate-ping`, or shimmer glows to static UI |
 | Honor `prefers-reduced-motion` | Ship decorative motion without a reduced path |
+
 
 ## Elevation & Rings
 
@@ -71,11 +74,15 @@ Fast scan version of the rules. Reasons and fixes live in [failure-playbook.md](
 | Baseline body + emphasized headings together | Bold everything |
 | Sentence case labels | Uppercase tracked eyebrow labels on every box |
 
-## Process
+## Process & Copy
 
 | Do | Don't |
 | :--- | :--- |
+| Write the 5-line direction (Product, Character, World, Moments, Signature) first | Jump into generic template chrome |
 | Label unpublished values as project decisions | Pass invented dimensions off as M3 spec |
+| Plain copy with concrete nouns; state comparison baseline (`+12% vs last month`) | Greeting headlines, `!`/`!!`, trailing periods on buttons, hype words |
+| Consistent `16-18px` line icons in fixed-width columns | Emoji as nav/status icons or decorative sparkles |
+| Consistent number format across the screen; `1` accent series per chart | Mixed decimals (`$48,210` vs `$124,860.40`), rainbow charts, fake card sparklines |
 | Verify Desktop + Mobile x Light + Dark ([testing-and-verification.md](./testing-and-verification.md)) | Declare done after one viewport or one theme |
 | 1-2 hero moments per screen | Expressive treatment on every element |
 | Mirror live UI style in exported share images | Ship a generic poster beside an M3E modal |

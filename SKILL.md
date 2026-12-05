@@ -50,7 +50,7 @@ Read [references/failure-playbook.md](./references/failure-playbook.md) before w
 6. **Make horizontal chip rails mouse-draggable on desktop:**
    - Plain `overflow-x-auto` cannot be dragged with a mouse. Always attach pointer drag-to-scroll (4px drag threshold + click suppression on release + `cursor-grab`) and non-passive vertical-to-horizontal `wheel` scrolling. See [examples/M3eExpressivePrimitives.tsx](./examples/M3eExpressivePrimitives.tsx).
 7. **Zero AI-Slop Tells:**
-   - Ban bent `border-l-[3px]` stripes on rounded cards, decorative `Sparkles` icons, redundant explainer paragraphs under clear titles, hardcoded `#0F172A` monochrome SVG fills (use `currentColor`), browser diagonal textarea resize hatches (use `resize-none [field-sizing:content]`), and unverified `inverse-surface` + `text-white` pairs.
+   - Ban bent `border-l-[3px]` stripes on rounded cards, decorative `Sparkles` icons, emoji-as-UI-icons, greeting headlines/`!`, `transition-all`, gratuitous `animate-pulse`, mixed number formats, hardcoded `#0F172A` monochrome SVG fills (use `currentColor`), browser diagonal textarea resize hatches (`resize-none [field-sizing:content]`), and unverified `inverse-surface` + `text-white` pairs.
 
 ---
 
@@ -58,12 +58,14 @@ Read [references/failure-playbook.md](./references/failure-playbook.md) before w
 
 When asked to design, build, or redesign a screen/component in Material 3 Expressive:
 
-1. **First-Time Project Bootstrap (Automatic):**
+1. **Set the 5-Line Product Direction:** Before styling, write 1 line each for **Product**, **Character** (concrete words, never "clean/sleek/modern"), **World** (sets the neutral ramp tint), **Moments** (`1–2` focal M3E highlights), and **Signature** (one consistent product detail). See [references/craft-and-unslop.md](./references/craft-and-unslop.md).
+2. **First-Time Project Bootstrap (Automatic):**
    On first use in a target workspace, inspect the project (`package.json`, global CSS, and shared components directory) before writing UI code:
    - **Packages (React / Next.js apps):** If `@m3e/react` or `@m3e/web` is missing from `package.json` and the app uses React/Next.js components (`M3eShapeMedallion`, `<M3eTheme>`, `<M3eBottomSheet>`), install `@m3e/react` and `@m3e/web` automatically using the repo's package manager (`npm`, `pnpm`, `yarn`, or `bun` — skip if building a pure CSS/HTML site or if the user prefers zero dependencies).
    - **CSS Utilities:** Check if `.m3e-segmented-tile` and `--m3e-spring-spatial-fast` already exist in the project's global stylesheet (e.g. `src/app/globals.css`, `app/globals.css`, or `src/index.css`). If missing, automatically import or merge [examples/m3e-expressive.css](./examples/m3e-expressive.css).
    - **React Primitives:** If `M3eSegmentedSection` / `M3eShapeMedallion` / `useMouseDragScroll` do not exist in the project yet, scaffold [examples/M3eExpressivePrimitives.tsx](./examples/M3eExpressivePrimitives.tsx) into the project's shared components directory matching its existing conventions and path aliases.
-2. **Load only the relevant reference file(s):**
+3. **Load only the relevant reference file(s):**
+   - Product direction, neutral ramps, copy/icon/chart craft & anti-slop rules → [references/craft-and-unslop.md](./references/craft-and-unslop.md)
    - Choosing between sibling components & looking up exact M3E geometry (`dp`/`px`) → [references/components-and-geometry.md](./references/components-and-geometry.md)
    - Fast scan of what to do and avoid → [references/dos-and-donts.md](./references/dos-and-donts.md)
    - Spacing scale, component corner shapes, contrast and readability checks → [references/spacing-shape-and-readability.md](./references/spacing-shape-and-readability.md)
@@ -73,10 +75,11 @@ When asked to design, build, or redesign a screen/component in Material 3 Expres
    - Building segmented stacks, shape medallions, motion, or responsive layouts → [references/shapes-motion-and-layout.md](./references/shapes-motion-and-layout.md)
    - Building bottom sheets, native `<dialog>` sheets, forms, toggles, or draggable chip rails → [references/web-components-and-forms.md](./references/web-components-and-forms.md)
    - Configuring typography, emphasized roles, or tall scripts (Thai / SEA / CJK) → [references/typography-and-scripts.md](./references/typography-and-scripts.md)
-3. **Apply the Anti-Slop Redline Pass:**
-   - Remove unnecessary wrapper borders, nested boxes inside boxes, decorative icons, and redundant helper text.
-   - Verify `48×48px` minimum touch targets, `16px` (`text-base`) minimum font size on form inputs (prevents iOS zoom), `tabular-nums` on counters/timers, and `currentColor` on monochrome brand SVGs.
-4. **Verify in a real browser across 4 matrices** (full checklist in [references/testing-and-verification.md](./references/testing-and-verification.md)):
+4. **Apply the Anti-Slop Redline & Template Check:**
+   - Remove unnecessary wrapper borders, nested boxes inside boxes, `transition-all`, gratuitous `animate-pulse`, emoji chrome, exclamation marks, and redundant helper text.
+   - Verify `48×48px` minimum touch targets, `16px` (`text-base`) minimum font size on form inputs (prevents iOS zoom), `tabular-nums` with one number format, and `currentColor` on monochrome brand SVGs.
+   - Run the **Template Check**: if swapping the product name still fits, push the product's own nouns, World ramp, and Signature detail harder.
+5. **Verify in a real browser across 4 matrices** (full checklist in [references/testing-and-verification.md](./references/testing-and-verification.md)):
    - Desktop (`1280×800` or `1440×900`) — Light & Dark modes.
    - Mobile (`390×844`) — Light & Dark modes.
    - Test actual interactions: active press/toggle states, sheet header close buttons (clicking directly on the SVG icon), keyboard focus rings, horizontal rail mouse drag + chip click, and zero console/page errors.

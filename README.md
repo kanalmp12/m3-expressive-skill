@@ -42,6 +42,7 @@ m3-expressive-skill/
 ├── SKILL.md                              # Core rules, spec contract, bootstrap workflow & checklist
 ├── assets/                               # Showcase screenshots & composite hero banner
 ├── references/
+│   ├── craft-and-unslop.md             # 5-line product direction, tinted neutral ramps, copy/icon/chart & motion craft
 │   ├── components-and-geometry.md        # Sibling-choice matrix, exact M3E dp/px tables & restraint rules
 │   ├── spacing-shape-and-readability.md  # 4px spacing scale, per-component corner shapes, contrast & readability checks
 │   ├── dos-and-donts.md                  # Quick Do / Don't tables by topic
@@ -141,6 +142,8 @@ Every rule in [`references/failure-playbook.md`](./references/failure-playbook.m
 - **Clipped Focus Rings & Double Outlines:** Switching to `ring-inset` inside scroll panes and reconciling global `:focus-visible` with Tailwind focus rings.
 - **Desktop Mouse Drag-to-Scroll:** Adding 4px-threshold pointer dragging + non-passive wheel scrolling to horizontal chip rails without breaking chip clicks.
 
-## License
+## License & Credits
 
 MIT — see [LICENSE](./LICENSE).
+
+Anti-slop craft principles in [`references/craft-and-unslop.md`](./references/craft-and-unslop.md) are adapted from [unslop](https://heydamir.design/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
