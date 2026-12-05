@@ -139,3 +139,46 @@ Lowest contrast found: <pair> = <ratio>
 Smallest text: <size>   Smallest touch target: <size>
 Issues fixed: <list>   Issues left: <list>
 ```
+
+---
+
+## 4. Alignment & Optical Centering
+
+### 4.1 Icons Inside Buttons & Pills
+- **Centering:** Always wrap icon + text in `inline-flex items-center justify-center gap-2` with `shrink-0` on the icon so long labels never squash it.
+- **No baseline drift:** Remove `inline` SVG baseline gaps by letting flex `items-center` align the icon box directly (`svg { display: block }` or flex child), and avoid stray `mt-0.5` / `translate-y-*` nudges on single-line buttons.
+- **Thai + Latin vertical balance:** Thai tall ascenders/descenders (`thai-safe`) sit in a taller line box than Latin caps. Test buttons with both Thai and English labels — `items-center` with `leading-snug` keeps the icon centered on the visible text line.
+- **Optical vs. geometric center:** Symmetric icons (`X`, `Plus`, `Check`, `Heart`, `Send`) must sit at exact geometric center (`0px` offset). Only directionally weighted shapes like a right-pointing `Play` triangle may take a subtle `+1px` optical nudge (`translate-x-[1px]`).
+
+### 4.2 Icon-Only Buttons & Organic Medallions
+- Give circular icon buttons (`X`, `Back`, `Theme`) equal width & height (`h-10 w-10` / `h-12 w-12`), `p-0`, and `inline-flex items-center justify-center` — never uneven horizontal padding.
+- Inside `M3eShapeMedallion`, center the glyph with `absolute inset-0 flex items-center justify-center` so organic lobes never shift the icon off-center.
+
+### 4.3 Row & List Alignment
+- **Single-line row** (icon + label + trailing chevron): `items-center`.
+- **Multi-line block** (icon beside 2+ lines of text): `items-start` with top offset aligned to the first line's cap-center — never `items-center` floating beside a tall paragraph.
+- **One vertical text column:** Give every leading icon box in a list or segmented stack the exact same width (`w-5` or fixed medallion size) so text starts on one straight vertical line.
+
+### 4.4 Browser Center-Alignment Check
+Run in DevTools to verify icon centering inside any icon-only button, medallion, or button (`|dy| <= 1.5px` for buttons, `|dx| <= 1.5px` & `|dy| <= 1.5px` for icon-only buttons):
+
+```js
+function checkIconCenter(el) {
+  const svg = el.querySelector('svg');
+  if (!svg) return null;
+  const b = el.getBoundingClientRect();
+  const i = svg.getBoundingClientRect();
+  return {
+    dx: +((i.left + i.width / 2) - (b.left + b.width / 2)).toFixed(1),
+    dy: +((i.top + i.height / 2) - (b.top + b.height / 2)).toFixed(1),
+  };
+}
+[...document.querySelectorAll('button, a')].slice(0, 10).map((b) => [b.innerText.trim() || b.getAttribute('aria-label'), checkIconCenter(b)]);
+```
+
+### 4.5 Alignment Smells
+- Icon visibly higher or lower than Thai/English button text.
+- Icon squashed narrower than `16px` next to a wrapping label (missing `shrink-0`).
+- Close `X` icon sitting off-center inside a circular button (stray padding or line-height offset).
+- Stacked list titles zig-zagging horizontally because icon widths vary across rows.
+

@@ -10,6 +10,7 @@ Fast scan version of the rules. Reasons and fixes live in [failure-playbook.md](
 | Use `.m3e-connected-h` for 2-4 equal-weight choices, equal heights via `grid-cols-*` | Mix button heights or let long labels wrap one button taller |
 | Inner radius = outer radius - padding | Reuse the parent radius on nested elements |
 | Keep `3px` seams only inside connected groups, `>= 8px` between independent targets | Put `3px` gaps between unrelated controls |
+| Center button/pill icons with `inline-flex items-center justify-center` + `shrink-0`, fixed icon box widths across list rows | Let icons squash, drift off-center on Thai/English labels, or use `items-center` on multi-line paragraphs |
 
 ## Shape & Color
 

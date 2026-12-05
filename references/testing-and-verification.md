@@ -71,6 +71,7 @@ Full spacing, shape and contrast procedures: [spacing-shape-and-readability.md](
 6. No blank gap under sheet titles beyond `8px`.
 7. Tall-script text keeps its vowels and tone marks unclipped.
 8. Layout does not shift when counters, timers or character limits change (`tabular-nums`).
+9. Icons inside buttons, pills, circular icon buttons, and medallions are centered (`|dy| <= 1.5px`, `shrink-0` present, and single vertical label column across list rows).
 
 ## 4. Interaction Checks
 
