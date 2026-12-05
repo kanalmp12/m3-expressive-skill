@@ -34,6 +34,8 @@ grep -rnE 'border-l-\[[0-9]+px\].*rounded' src
 grep -rnE 'bg-inverse-surface[^"]*text-white' src
 # Outset rings inside scroll panes (review manually)
 grep -rnE '(^|[ "])ring-2' src
+# Fake hand-rolled widgets instead of real @m3e/react or native semantics
+grep -rnE 'role="(dialog|checkbox|tablist|progressbar)"' src
 ```
 
 ## 3. Visual Checks (per matrix cell)

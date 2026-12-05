@@ -51,6 +51,10 @@ Read [references/failure-playbook.md](./references/failure-playbook.md) before w
    - Plain `overflow-x-auto` cannot be dragged with a mouse. Always attach pointer drag-to-scroll (4px drag threshold + click suppression on release + `cursor-grab`) and non-passive vertical-to-horizontal `wheel` scrolling. See [examples/M3eExpressivePrimitives.tsx](./examples/M3eExpressivePrimitives.tsx).
 7. **Zero AI-Slop Tells:**
    - Ban bent `border-l-[3px]` stripes on rounded cards, decorative `Sparkles` icons, emoji-as-UI-icons, greeting headlines/`!`, `transition-all`, gratuitous `animate-pulse`, mixed number formats, hardcoded `#0F172A` monochrome SVG fills (use `currentColor`), browser diagonal textarea resize hatches (`resize-none [field-sizing:content]`), and unverified `inverse-surface` + `text-white` pairs.
+8. **Use Real `@m3e/react` / `@m3e/web` Components — Never Fake Them:**
+   - Do **not** try to pass off hand-rolled `<div>` / CSS lookalikes (`<div role="dialog">`, `<button role="checkbox">`, hand-drawn SVG polygon mimics, fake CSS spinners, or custom `<div>` progress bars/tabs) as Material 3 Expressive components.
+   - Hand-rolled clones only mimic static paint — they miss real M3E spring physics, wavy/morphing indicators, state-layer ripples, keyboard/ARIA contracts, and detent/gesture behavior, creating brittle slop that forces the user to catch and debug regressions.
+   - Always check `@m3e/react` exports first (`button`, `button-group`, `split-button`, `segmented-button`, `fab`, `fab-menu`, `bottom-sheet`, `dialog`, `tabs`, `chips`, `checkbox`, `switch`, `progress-indicator`, `loading-indicator`, `shape`, `snackbar`, `theme`, etc.) and import the real component. Only use a native/custom control (e.g., native `<dialog>` for an instant non-detent `94dvh` mobile sheet, or native `<input type="checkbox">` inside a connected segmented toggle row) when `@m3e/react` cannot express that exact interaction — and **explicitly tell the user** why instead of silently faking an M3E component.
 
 ---
 

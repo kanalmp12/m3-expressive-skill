@@ -4,6 +4,19 @@ Engineering reference for combining `@m3e/react` / `@m3e/web` Lit Web Components
 
 ---
 
+## 0. Never Fake `@m3e/react` / `@m3e/web` Components
+
+Do **not** hand-roll CSS/HTML lookalikes to avoid importing `@m3e/react` or `@m3e/web`. Copying the visual silhouette without the real component loses M3E spring physics, wavy/morphing animations, state-layer ripples, keyboard navigation, and ARIA state machines — producing brittle slop that wastes the user's review time.
+
+- **Always use the real package export when it exists:**
+  - Actions & groups: `@m3e/react/button`, `button-group`, `split-button`, `segmented-button`, `icon-button`, `fab`, `fab-menu`
+  - Navigation & tabs: `@m3e/react/tabs`, `nav-bar`, `nav-rail`, `nav-menu`, `search`
+  - Feedback & shapes: `@m3e/react/progress-indicator`, `loading-indicator`, `shape`, `snackbar`, `badge`, `tooltip`
+  - Containment & inputs: `@m3e/react/bottom-sheet`, `dialog`, `card`, `list`, `chips`, `checkbox`, `switch`, `radio-group`, `slider`, `select`, `form-field`, `theme`
+- **No silent substitutions:** If you ever need a native HTML primitive instead (e.g., `<dialog>.showModal()` for an immediate full-height `94dvh` sheet without intermediate detents, or native `<input type="checkbox">` inside a custom connected `.m3e-segmented-tile` toggle row), state explicitly that it is a deliberate native primitive for that behavior rather than pretending it is an `@m3e/react` component.
+
+---
+
 ## 1. `@m3e/react` & Shadow DOM Integration
 
 1. **Strict `"use client"` boundary:** Every file importing `@m3e/web` or `@m3e/react` registers browser custom elements and MUST start with `"use client";`.

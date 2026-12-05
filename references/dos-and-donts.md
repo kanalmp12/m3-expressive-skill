@@ -47,6 +47,8 @@ Fast scan version of the rules. Reasons and fixes live in [failure-playbook.md](
 
 | Do | Don't |
 | :--- | :--- |
+| Import real `@m3e/react` / `@m3e/web` components (`button`, `tabs`, `chips`, `progress-indicator`, `loading-indicator`, `shape`, `bottom-sheet`, `dialog`) | Hand-roll fake `<div>` / CSS lookalikes (`<div role="dialog">`, fake CSS spinners/bars, hand-drawn polygon SVGs) that mimic looks without M3E physics or ARIA |
+| Disclose explicitly when a native primitive (`<dialog>`, `<input type="checkbox">`) is chosen for a specific UX reason | Silently pass off custom CSS/HTML clones as `@m3e/react` components |
 | `handle-touch` + `[&_svg]:pointer-events-none` on `M3eBottomSheet` header buttons | Plain buttons in `slot="header"` |
 | Override `m3e-bottom-sheet > [slot="header"]` margin to `8px` | Stack header padding on top of the built-in `16px` margin |
 | Native `<dialog>.showModal()` for instant full-height forms | Start a typing flow at a `half` detent |
